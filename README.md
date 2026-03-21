@@ -49,7 +49,7 @@ The result: a legally-unique, personalized roadmap that respects what you alread
         │          ADAPTIVE LEARNING ENGINE         │
         │                                           │
         │  SkillExtractor                           │
-        │    ├── Groq LLaMA-3.1-70B (LLM stage)   │
+        │    ├── Groq LLaMA-3.3-70B (LLM stage)   │
         │    └── Pattern Matcher (synonym dict)     │
         │                                           │
         │  BayesianKnowledgeTracer                  │
@@ -152,7 +152,7 @@ Resume PDF/Text + JD Text + Target Role
 
 | Model                     | Purpose                                           | Provider              |
 | ------------------------- | ------------------------------------------------- | --------------------- |
-| `llama-3.1-70b-versatile` | Semantic skill extraction from resume text        | Groq                  |
+| `llama-3.3-70b-versatile` | Semantic skill extraction from resume text        | Groq                  |
 | Pattern Matcher           | Deterministic fallback with 200-term synonym dict | Local                 |
 | BKT (custom)              | Bayesian proficiency tracing                      | Custom implementation |
 
