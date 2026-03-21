@@ -338,7 +338,7 @@ Job Description:
                 # Check for advanced/expert qualifiers
                 try:
                     escaped_term = re.escape(term)
-                    adv_pat = r'(advanced|expert|deep|extensive|proficient|strong)' + r'\s+' + escaped_term
+                    adv_pat = r'(advanced|expert|deep|extensive|proficient|strong)' + r'\s' + escaped_term
                     if re.search(adv_pat, text_lower):
                         prof = min(1.0, prof + 0.15)
                 except re.error:
@@ -346,7 +346,7 @@ Job Description:
 
                 # Check for basic/beginner qualifiers
                 try:
-                    basic_pat = r'(basic|beginner|familiar|exposure|introductory)' + r'\s+' + escaped_term
+                    basic_pat = r'(basic|beginner|familiar|exposure|introductory)' + r'\s' + escaped_term
                     if re.search(basic_pat, text_lower):
                         prof = max(0.1, prof - 0.2)
                 except re.error:
@@ -355,7 +355,7 @@ Job Description:
                 # Check for "years" near skill
                 try:
                     near_years = re.findall(
-                        r'(\d+)\+?\s*years?\s+' + escaped_term + r'|' + escaped_term + r'\s+(\d+)\+?\s*years?',
+                        r'(\d+)\+?\s*years?\s' + escaped_term + r'|' + escaped_term + r'\s(\d+)\+?\s*years?',
                         text_lower
                     )
                 except re.error:

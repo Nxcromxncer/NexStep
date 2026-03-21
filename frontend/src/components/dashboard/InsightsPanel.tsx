@@ -34,11 +34,22 @@ const COLORS = [
 
 const tooltipStyle = {
   contentStyle: {
-    background: "#161820",
-    border: "1px solid rgba(255,255,255,0.1)",
+    background: "#1e2130",
+    border: "1px solid rgba(255,255,255,0.08)",
     borderRadius: 8,
     fontSize: 12,
     color: "#e2e8f0",
+  },
+  labelStyle: {
+    color: "#e2e8f0",
+    fontWeight: 500,
+    marginBottom: 4,
+  },
+  itemStyle: {
+    color: "#94a3b8",
+  },
+  cursor: {
+    fill: "rgba(255,255,255,0.05)",
   },
 };
 
