@@ -1,0 +1,182 @@
+import type { AnalysisResponse } from '../types'
+
+export const MOCK_ANALYSIS: AnalysisResponse = {
+  pathway: {
+    learner_id: 'demo-001',
+    role: 'Senior Backend Engineer',
+    total_skills: 14,
+    gap_skills_count: 8,
+    strong_skills_count: 6,
+    total_estimated_hours: 285,
+    adjusted_hours: 118,
+    completion_percentage: 42.8,
+    skill_radar: {
+      'Software Engineering': 0.62,
+      'DevOps': 0.31,
+      'Cloud': 0.25,
+      'Data Science': 0.15,
+      'Cybersecurity': 0.38,
+      'Product': 0.55,
+    },
+    bkt_profile: {
+      python_basics: 0.88,
+      python_adv: 0.71,
+      sql_basics: 0.75,
+      git: 0.92,
+      rest_api: 0.68,
+      docker: 0.42,
+      system_design: 0.35,
+      kubernetes: 0.12,
+      microservices: 0.22,
+      ci_cd: 0.38,
+      aws_basics: 0.28,
+      perf_opt: 0.31,
+      security_swe: 0.45,
+      nosql: 0.55,
+    },
+    recommendations: [
+      'Start immediately with your highest-impact skills: System Design Fundamentals, Kubernetes (K8s), CI/CD Pipelines.',
+      'Complete Phase 1 (3 foundational skills) before advancing — these unlock the rest of your pathway.',
+      'You have 2 quick-win skills (≤8 hours each) — tackle these first for early momentum.',
+      "You're at 42.8% role readiness. Dedicate focused blocks of 2-3 hours daily to accelerate progress.",
+      'Use spaced repetition: revisit completed modules after 1 day, 3 days, 1 week, and 1 month to maximize retention.',
+    ],
+    phases: [
+      {
+        phase: 1,
+        name: 'Foundation — Core Concepts',
+        skill_count: 3,
+        total_hours: 22,
+        skills: [
+          { skill_id: 'docker', skill_name: 'Docker & Containers', domain: 'DevOps', difficulty: 0.45, adjusted_hours: 10, priority_score: 0.81, bloom_level: 'Apply', tags: ['docker', 'containers'] },
+          { skill_id: 'nosql', skill_name: 'NoSQL Databases', domain: 'Software Engineering', difficulty: 0.4, adjusted_hours: 7, priority_score: 0.72, bloom_level: 'Apply', tags: ['nosql', 'mongodb', 'redis'] },
+          { skill_id: 'security_swe', skill_name: 'Secure Coding Practices', domain: 'Software Engineering', difficulty: 0.5, adjusted_hours: 5, priority_score: 0.68, bloom_level: 'Apply', tags: ['security', 'owasp'] },
+        ],
+      },
+      {
+        phase: 2,
+        name: 'Application — Hands-On Practice',
+        skill_count: 3,
+        total_hours: 45,
+        skills: [
+          { skill_id: 'ci_cd', skill_name: 'CI/CD Pipelines', domain: 'DevOps', difficulty: 0.5, adjusted_hours: 12, priority_score: 0.79, bloom_level: 'Apply', tags: ['cicd', 'github-actions'] },
+          { skill_id: 'system_design', skill_name: 'System Design Fundamentals', domain: 'Software Engineering', difficulty: 0.65, adjusted_hours: 22, priority_score: 0.88, bloom_level: 'Analyze', tags: ['architecture', 'scalability'] },
+          { skill_id: 'aws_basics', skill_name: 'AWS Core Services', domain: 'Cloud', difficulty: 0.45, adjusted_hours: 16, priority_score: 0.74, bloom_level: 'Apply', tags: ['aws', 'cloud'] },
+        ],
+      },
+      {
+        phase: 3,
+        name: 'Mastery — Advanced Integration',
+        skill_count: 2,
+        total_hours: 51,
+        skills: [
+          { skill_id: 'kubernetes', skill_name: 'Kubernetes (K8s)', domain: 'DevOps', difficulty: 0.7, adjusted_hours: 32, priority_score: 0.82, bloom_level: 'Analyze', tags: ['kubernetes', 'k8s'] },
+          { skill_id: 'microservices', skill_name: 'Microservices Architecture', domain: 'Software Engineering', difficulty: 0.7, adjusted_hours: 24, priority_score: 0.76, bloom_level: 'Analyze', tags: ['microservices', 'ddd'] },
+        ],
+      },
+    ],
+    modules: [
+      {
+        skill_id: 'system_design', skill_name: 'System Design Fundamentals', domain: 'Software Engineering', subdomain: 'Architecture',
+        difficulty: 0.65, priority_score: 0.88, estimated_hours: 40, adjusted_hours: 22,
+        proficiency_gap: 0.5, prerequisites_met: true, phase: 2, description: 'Master System Design Fundamentals — essential for Software Engineering roles.',
+        tags: ['architecture', 'scalability', 'distributed'],
+        resources: [
+          { type: 'course', title: 'Complete System Design Bootcamp', platform: 'Udemy', hours: 18, level: 'intermediate' },
+          { type: 'book', title: 'System Design: Deep Dive', platform: "O'Reilly", hours: 12, level: 'advanced' },
+          { type: 'practice', title: 'Hands-on System Design Projects', platform: 'GitHub', hours: 8, level: 'practical' },
+        ],
+      },
+      {
+        skill_id: 'kubernetes', skill_name: 'Kubernetes (K8s)', domain: 'DevOps', subdomain: 'Orchestration',
+        difficulty: 0.7, priority_score: 0.82, estimated_hours: 40, adjusted_hours: 32,
+        proficiency_gap: 0.73, prerequisites_met: false, phase: 3, description: 'Master Kubernetes orchestration for production-grade deployments.',
+        tags: ['kubernetes', 'k8s', 'orchestration', 'pods'],
+        resources: [
+          { type: 'course', title: 'Complete Kubernetes Bootcamp', platform: 'Udemy', hours: 20, level: 'intermediate' },
+          { type: 'docs', title: 'Official Kubernetes Documentation', platform: 'Official Docs', hours: 8, level: 'reference' },
+          { type: 'practice', title: 'Hands-on K8s Projects', platform: 'GitHub', hours: 12, level: 'practical' },
+        ],
+      },
+      {
+        skill_id: 'ci_cd', skill_name: 'CI/CD Pipelines', domain: 'DevOps', subdomain: 'Automation',
+        difficulty: 0.5, priority_score: 0.79, estimated_hours: 20, adjusted_hours: 12,
+        proficiency_gap: 0.42, prerequisites_met: true, phase: 2, description: 'Automate your development lifecycle with CI/CD.',
+        tags: ['cicd', 'github-actions', 'jenkins', 'automation'],
+        resources: [
+          { type: 'course', title: 'CI/CD Pipeline Masterclass', platform: 'Udemy', hours: 8, level: 'intermediate' },
+          { type: 'practice', title: 'Hands-on CI/CD Projects', platform: 'GitHub', hours: 6, level: 'practical' },
+        ],
+      },
+      {
+        skill_id: 'docker', skill_name: 'Docker & Containers', domain: 'DevOps', subdomain: 'Containers',
+        difficulty: 0.45, priority_score: 0.81, estimated_hours: 25, adjusted_hours: 10,
+        proficiency_gap: 0.28, prerequisites_met: true, phase: 1, description: 'Containerize applications with Docker.',
+        tags: ['docker', 'containers', 'images'],
+        resources: [
+          { type: 'course', title: 'Docker Mastery', platform: 'Udemy', hours: 8, level: 'beginner' },
+          { type: 'practice', title: 'Docker Projects', platform: 'GitHub', hours: 5, level: 'practical' },
+        ],
+      },
+      {
+        skill_id: 'aws_basics', skill_name: 'AWS Core Services', domain: 'Cloud', subdomain: 'AWS',
+        difficulty: 0.45, priority_score: 0.74, estimated_hours: 30, adjusted_hours: 16,
+        proficiency_gap: 0.52, prerequisites_met: true, phase: 2, description: 'Build on AWS cloud infrastructure.',
+        tags: ['aws', 'cloud', 'ec2', 's3', 'lambda'],
+        resources: [
+          { type: 'course', title: 'AWS Certified Developer', platform: 'Udemy', hours: 14, level: 'intermediate' },
+          { type: 'docs', title: 'AWS Documentation', platform: 'Official Docs', hours: 6, level: 'reference' },
+        ],
+      },
+      {
+        skill_id: 'microservices', skill_name: 'Microservices Architecture', domain: 'Software Engineering', subdomain: 'Architecture',
+        difficulty: 0.7, priority_score: 0.76, estimated_hours: 35, adjusted_hours: 24,
+        proficiency_gap: 0.58, prerequisites_met: false, phase: 3, description: 'Design scalable microservice systems.',
+        tags: ['microservices', 'architecture', 'ddd'],
+        resources: [
+          { type: 'course', title: 'Microservices Bootcamp', platform: 'Udemy', hours: 18, level: 'intermediate' },
+          { type: 'book', title: 'Microservices Deep Dive', platform: "O'Reilly", hours: 12, level: 'advanced' },
+        ],
+      },
+      {
+        skill_id: 'nosql', skill_name: 'NoSQL Databases', domain: 'Software Engineering', subdomain: 'Databases',
+        difficulty: 0.4, priority_score: 0.72, estimated_hours: 20, adjusted_hours: 7,
+        proficiency_gap: 0.25, prerequisites_met: true, phase: 1, description: 'Work with MongoDB, Redis and other NoSQL stores.',
+        tags: ['nosql', 'mongodb', 'redis', 'caching'],
+        resources: [
+          { type: 'course', title: 'NoSQL Databases Complete Course', platform: 'Udemy', hours: 6, level: 'beginner' },
+          { type: 'practice', title: 'NoSQL Projects', platform: 'GitHub', hours: 4, level: 'practical' },
+        ],
+      },
+      {
+        skill_id: 'security_swe', skill_name: 'Secure Coding Practices', domain: 'Software Engineering', subdomain: 'Security',
+        difficulty: 0.5, priority_score: 0.68, estimated_hours: 15, adjusted_hours: 5,
+        proficiency_gap: 0.2, prerequisites_met: true, phase: 1, description: 'Write secure, OWASP-compliant code.',
+        tags: ['secure-coding', 'devsecops', 'owasp'],
+        resources: [
+          { type: 'course', title: 'Secure Coding Practices', platform: 'Udemy', hours: 5, level: 'intermediate' },
+        ],
+      },
+    ],
+  },
+  extraction: {
+    resume: {
+      skills_found: 14,
+      raw_skills: ['python', 'fastapi', 'postgresql', 'git', 'rest', 'docker', 'redis', 'pytest', 'linux', 'sql', 'javascript', 'react', 'agile', 'bash'],
+      experience_years: 3,
+      seniority: 'mid',
+      role_titles: ['Software Engineer', 'Backend Developer'],
+      education: ['B.S. Computer Science'],
+      method: 'pattern',
+      confidence: 0.72,
+    },
+    jd: {
+      skills_required: 12,
+      raw_skills: ['python', 'system design', 'kubernetes', 'aws', 'microservices', 'ci/cd', 'postgresql', 'redis', 'docker', 'rest api', 'security', 'nosql'],
+      seniority: 'senior',
+      role_titles: ['Senior Backend Engineer'],
+      experience_years: null,
+      method: 'pattern',
+    },
+  },
+}
