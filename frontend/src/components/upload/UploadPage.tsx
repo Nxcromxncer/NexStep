@@ -175,14 +175,18 @@ export default function UploadPage({ onAnalysisComplete, onBack }: Props) {
         result = await analyzeText(resumeText, jdText, targetRole);
       }
 
+      // If JD was provided, use role title extracted from JD
+      if (result.extraction?.jd?.role_titles?.length) {
+        result.pathway.role = result.extraction.jd.role_titles[0];
+      }
+
       onAnalysisComplete(result);
     } catch (err) {
-      // Use mock data if backend unavailable
       console.warn(
         "Backend unavailable, using demo data:",
         getErrorMessage(err),
       );
-      const mock = { ...MOCK_ANALYSIS };
+      const mock: AnalysisResponse = JSON.parse(JSON.stringify(MOCK_ANALYSIS));
       mock.pathway.role =
         roles.find((r) => r.id === targetRole)?.name || targetRole;
       onAnalysisComplete(mock);

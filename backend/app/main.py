@@ -192,7 +192,7 @@ async def analyze_text(request: AnalyzeTextRequest):
 
     # Merge JD extraction with role requirements
     jd_proficiency = jd_result.skill_proficiency
-    role_inferred = request.target_role
+    role_inferred = jd_result.role_titles[0] if jd_result.role_titles else request.target_role
 
     # Use resume proficiency as current skills
     pathway = engine.generate_pathway(
@@ -259,10 +259,12 @@ async def analyze_upload(
     if jd_result is None or not hasattr(jd_result, 'skill_proficiency'):
         jd_result = type("JDResult", (), {"skill_proficiency": {}, "raw_skills_found": [], "seniority_level": "mid", "role_titles": [], "method": "none"})()
 
+    role_for_pathway = jd_result.role_titles[0] if getattr(jd_result, 'role_titles', []) else target_role
+    
     pathway = engine.generate_pathway(
         learner_id=str(uuid.uuid4()),
         raw_proficiency=resume_result.skill_proficiency,
-        target_role=target_role,
+        target_role=role_for_pathway,
         signal_confidence=resume_result.confidence,
     )
 
