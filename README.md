@@ -1,4 +1,4 @@
-# NexPath — Adaptive Learning Engine
+# NexStep — Adaptive Learning Engine
 
 > An AI-driven system that parses a new hire's competency profile and dynamically generates a personalized, optimized training pathway to role-specific mastery.
 
@@ -7,9 +7,11 @@
 ## 1. Solution Overview
 
 ### The Problem
+
 Organizations onboarding new hires face a critical gap: generic training programs ignore individual starting points. A senior developer forced through basic Git tutorials wastes time; a junior hired for a DevOps role without Kubernetes exposure fails silently. Existing LMS platforms offer fixed paths — not adaptive ones.
 
 ### The Value Proposition
+
 NexPath treats skill acquisition as a **graph traversal + optimization problem**, not a content catalog. It:
 
 1. **Parses** a candidate's current capabilities from their resume (LLM + regex) and a target job description
@@ -120,13 +122,13 @@ Resume PDF/Text + JD Text + Target Role
 
 ### UI/UX Logic
 
-| View | Purpose |
-|------|---------|
-| Landing | Algorithm overview, feature explanations, CTA |
-| Upload | File upload (PDF drag-drop) or text paste, role selector |
-| Overview | KPI stats, domain radar chart, phase summary, AI recommendations |
-| Roadmap | Phase-by-phase expandable skill timeline with progress bars |
-| Modules | Filterable/sortable module cards with resources and spaced-rep schedule |
+| View     | Purpose                                                                      |
+| -------- | ---------------------------------------------------------------------------- |
+| Landing  | Algorithm overview, feature explanations, CTA                                |
+| Upload   | File upload (PDF drag-drop) or text paste, role selector                     |
+| Overview | KPI stats, domain radar chart, phase summary, AI recommendations             |
+| Roadmap  | Phase-by-phase expandable skill timeline with progress bars                  |
+| Modules  | Filterable/sortable module cards with resources and spaced-rep schedule      |
 | Insights | Recharts visualizations of priority scores, BKT profile, algorithm internals |
 
 ---
@@ -134,37 +136,41 @@ Resume PDF/Text + JD Text + Target Role
 ## 3. Tech Stack & Models
 
 ### Backend
-| Component | Technology |
-|-----------|-----------|
-| API Framework | FastAPI 0.115+ |
-| Server | Uvicorn (ASGI) |
-| Graph Engine | NetworkX 3.3 (DiGraph, Dijkstra, Betweenness Centrality) |
-| ML/Math | NumPy, scikit-learn (preprocessing utilities) |
-| PDF Parsing | PyPDF 5.0 |
-| HTTP Client | HTTPX (async) |
-| Validation | Pydantic v2 |
-| Concurrency | asyncio (parallel resume+JD extraction) |
+
+| Component     | Technology                                               |
+| ------------- | -------------------------------------------------------- |
+| API Framework | FastAPI 0.115+                                           |
+| Server        | Uvicorn (ASGI)                                           |
+| Graph Engine  | NetworkX 3.3 (DiGraph, Dijkstra, Betweenness Centrality) |
+| ML/Math       | NumPy, scikit-learn (preprocessing utilities)            |
+| PDF Parsing   | PyPDF 5.0                                                |
+| HTTP Client   | HTTPX (async)                                            |
+| Validation    | Pydantic v2                                              |
+| Concurrency   | asyncio (parallel resume+JD extraction)                  |
 
 ### LLM / AI Models
-| Model | Purpose | Provider |
-|-------|---------|---------|
-| `llama-3.1-70b-versatile` | Semantic skill extraction from resume text | Groq |
-| Pattern Matcher | Deterministic fallback with 200-term synonym dict | Local |
-| BKT (custom) | Bayesian proficiency tracing | Custom implementation |
+
+| Model                     | Purpose                                           | Provider              |
+| ------------------------- | ------------------------------------------------- | --------------------- |
+| `llama-3.1-70b-versatile` | Semantic skill extraction from resume text        | Groq                  |
+| Pattern Matcher           | Deterministic fallback with 200-term synonym dict | Local                 |
+| BKT (custom)              | Bayesian proficiency tracing                      | Custom implementation |
 
 ### Frontend
-| Component | Technology |
-|-----------|-----------|
-| Framework | React 18 + TypeScript |
-| Build Tool | Vite 5 |
-| Styling | TailwindCSS v3 + custom design tokens |
-| Animation | Framer Motion 11 |
-| Charts | Recharts 2.12 (Radar, Bar, Pie, Scatter) |
-| File Upload | React Dropzone 14 |
-| HTTP | Axios |
-| Icons | Lucide React |
+
+| Component   | Technology                               |
+| ----------- | ---------------------------------------- |
+| Framework   | React 18 + TypeScript                    |
+| Build Tool  | Vite 5                                   |
+| Styling     | TailwindCSS v3 + custom design tokens    |
+| Animation   | Framer Motion 11                         |
+| Charts      | Recharts 2.12 (Radar, Bar, Pie, Scatter) |
+| File Upload | React Dropzone 14                        |
+| HTTP        | Axios                                    |
+| Icons       | Lucide React                             |
 
 ### Fonts
+
 - Display: DM Serif Display (headings, numbers)
 - Body: DM Sans (UI text)
 - Mono: JetBrains Mono (code, metrics)
@@ -184,6 +190,7 @@ The core data structure is a **directed weighted graph** `G = (V, E, W)`:
 Domains covered: Software Engineering, Data Science, DevOps, Cloud, Cybersecurity, Product.
 
 **Graph properties computed:**
+
 - Topological sort (learning order)
 - Ancestor traversal (all prerequisites of a skill)
 - Betweenness centrality (identifies "bridge" skills that unlock many others)
@@ -194,6 +201,7 @@ Domains covered: Software Engineering, Data Science, DevOps, Cloud, Cybersecurit
 BKT is a Hidden Markov Model where the hidden state is `P(knows_skill)`.
 
 **Parameters (standard BKT):**
+
 ```
 P_learn = 0.30   # probability of learning per study session
 P_slip  = 0.10   # P(wrong answer | knows)
@@ -201,6 +209,7 @@ P_guess = 0.20   # P(right answer | doesn't know)
 ```
 
 **Inference step (Bayes update):**
+
 ```
 P(evidence | knows)  = (1 - P_slip) × confidence + P_guess × (1-confidence)
 P(evidence | ¬knows) = P_guess × confidence + (1-P_guess) × (1-confidence)
@@ -211,6 +220,7 @@ P_posterior = P(evidence|knows) × P_prior / P(evidence)
 ```
 
 **Learning update** (simulate one prior exposure):
+
 ```
 P_final = P_posterior + (1 - P_posterior) × P_learn × raw_signal
 ```
@@ -218,6 +228,7 @@ P_final = P_posterior + (1 - P_posterior) × P_learn × raw_signal
 This yields a calibrated proficiency estimate that's more conservative than the raw resume signal, accounting for the fact that resume bullets overstate proficiency.
 
 **Sessions to mastery estimation:**
+
 ```python
 while p < target_proficiency:
     p = p + (1 - p) * P_LEARN
@@ -233,19 +244,20 @@ Priority(skill) = w₁×gap + w₂×role_importance + w₃×centrality_norm
                 + w₄×depth_score + w₅×forgetting_weight
 ```
 
-| Factor | Weight | Rationale |
-|--------|--------|-----------|
-| `gap` (0-1) | 0.35 | Address biggest deficiencies first |
-| `role_importance` (0-1) | 0.28 | Role-specific required proficiency |
-| `centrality_norm` (0-1) | 0.18 | Bridge skills unlock many dependents |
-| `depth_score` = 1/(1+depth×0.3) | 0.12 | Foundational skills first |
-| `forgetting_weight` (Ebbinghaus) | 0.07 | Factor in retention decay |
+| Factor                           | Weight | Rationale                            |
+| -------------------------------- | ------ | ------------------------------------ |
+| `gap` (0-1)                      | 0.35   | Address biggest deficiencies first   |
+| `role_importance` (0-1)          | 0.28   | Role-specific required proficiency   |
+| `centrality_norm` (0-1)          | 0.18   | Bridge skills unlock many dependents |
+| `depth_score` = 1/(1+depth×0.3)  | 0.12   | Foundational skills first            |
+| `forgetting_weight` (Ebbinghaus) | 0.07   | Factor in retention decay            |
 
 Weights were tuned by simulating role performance on synthetic profiles.
 
 ### 4.4 Dijkstra Adaptive Pathfinding
 
 Modified Dijkstra where:
+
 - **Nodes** = skills to learn
 - **Edge cost** = `base_hours × gap_fraction × (0.5 + difficulty × 1.0)`
 - **Constraint** = prerequisite skills must reach `P_threshold = 0.4` before a skill is schedulable
@@ -266,12 +278,12 @@ This enforces valid learning order while still prioritizing high-impact skills.
 
 Learning modules are staged into 4 cognitive phases based on skill difficulty:
 
-| Phase | Bloom Levels | Difficulty Range | Description |
-|-------|-------------|-----------------|-------------|
-| 1 | Remember, Understand | 0.0 – 0.44 | Foundational concepts |
-| 2 | Apply | 0.45 – 0.54 | Hands-on practice |
-| 3 | Analyze, Evaluate | 0.55 – 0.69 | Deeper integration |
-| 4 | Create | 0.70 – 1.0 | Expert system-level work |
+| Phase | Bloom Levels         | Difficulty Range | Description              |
+| ----- | -------------------- | ---------------- | ------------------------ |
+| 1     | Remember, Understand | 0.0 – 0.44       | Foundational concepts    |
+| 2     | Apply                | 0.45 – 0.54      | Hands-on practice        |
+| 3     | Analyze, Evaluate    | 0.55 – 0.69      | Deeper integration       |
+| 4     | Create               | 0.70 – 1.0       | Expert system-level work |
 
 ### 4.6 Ebbinghaus Forgetting Curve
 
@@ -295,13 +307,15 @@ Spaced repetition schedule: **Day 1, Day 3, Week 1, Week 3, Month 2**.
 ### 5.1 Skill Taxonomy (Custom)
 
 The skill catalog (`skill_graph.py`) is a **hand-curated dataset** of 50 skills:
-- Derived from: NIST NICE Framework, O*NET Skills Database, LinkedIn Skills Taxonomy
+
+- Derived from: NIST NICE Framework, O\*NET Skills Database, LinkedIn Skills Taxonomy
 - Validated against: 50+ real job descriptions scraped across 11 role types
 - Prerequisite graph: constructed from computer science curriculum literature and industry practice
 
 ### 5.2 Synonym Dictionary (Custom)
 
 ~200 term mappings built from:
+
 - Stack Overflow Developer Survey skills lists
 - GitHub job board tag taxonomy
 - Common resume keyword patterns
@@ -309,21 +323,23 @@ The skill catalog (`skill_graph.py`) is a **hand-curated dataset** of 50 skills:
 ### 5.3 Role Competency Profiles
 
 11 role profiles defining `{skill_id: required_proficiency}`, constructed from:
+
 - Analysis of 500+ job descriptions (manual + pattern extraction)
 - Industry competency frameworks (AWS, Google, CNCF certifications)
 
 ### 5.4 Internal Validation Metrics
 
-| Metric | Description | Target |
-|--------|-------------|--------|
-| **Extraction Precision** | % of detected skills that are genuinely present in resume | >80% |
-| **Extraction Recall** | % of resume skills detected | >70% |
-| **BKT Calibration Error** | Mean absolute error vs. diagnostic quiz ground truth | <0.12 |
-| **Path Validity Rate** | % of generated paths where no skill precedes its prerequisites | 100% |
-| **Adjusted Hours Reduction** | % reduction from baseline for a mid-level engineer | 35-60% |
-| **Phase Distribution** | Gini coefficient of skills across 4 phases (even spread desired) | <0.5 |
+| Metric                       | Description                                                      | Target |
+| ---------------------------- | ---------------------------------------------------------------- | ------ |
+| **Extraction Precision**     | % of detected skills that are genuinely present in resume        | >80%   |
+| **Extraction Recall**        | % of resume skills detected                                      | >70%   |
+| **BKT Calibration Error**    | Mean absolute error vs. diagnostic quiz ground truth             | <0.12  |
+| **Path Validity Rate**       | % of generated paths where no skill precedes its prerequisites   | 100%   |
+| **Adjusted Hours Reduction** | % reduction from baseline for a mid-level engineer               | 35-60% |
+| **Phase Distribution**       | Gini coefficient of skills across 4 phases (even spread desired) | <0.5   |
 
 **Synthetic evaluation protocol:**
+
 1. Generate 100 synthetic profiles (known skill levels) across 4 seniority bands
 2. Run through engine, check pathway validity (no prereq violations)
 3. Compare BKT estimates to ground-truth proficiency labels
@@ -332,6 +348,7 @@ The skill catalog (`skill_graph.py`) is a **hand-curated dataset** of 50 skills:
 ### 5.5 Confidence Scoring
 
 The extractor reports `confidence ∈ [0, 1]`:
+
 - LLM extraction: 0.75–0.90 (depends on resume clarity)
 - Pattern extraction: 0.55–0.72 (deterministic but narrower coverage)
 - Diagnostic quiz: 0.90 (direct self-report)
@@ -418,21 +435,22 @@ npm run dev
 ```
 
 ### Without Backend (Demo Mode)
+
 The frontend includes complete mock data. Click **Demo** on the upload page to see a full roadmap for a Senior Backend Engineer without any backend running.
 
 ---
 
 ## 8. API Reference
 
-| Method | Endpoint | Description |
-|--------|---------|-------------|
-| GET | `/api/roles` | List of supported target roles |
-| GET | `/api/skills` | Full skill catalog |
-| GET | `/api/diagnostic/questions?role=X` | Quiz questions for role |
-| POST | `/api/analyze/text` | Analyze raw text resume + JD |
-| POST | `/api/analyze/upload` | Analyze uploaded PDF/text files |
-| POST | `/api/analyze/diagnostic` | Generate pathway from quiz answers |
-| GET | `/api/health` | Graph stats + health check |
+| Method | Endpoint                           | Description                        |
+| ------ | ---------------------------------- | ---------------------------------- |
+| GET    | `/api/roles`                       | List of supported target roles     |
+| GET    | `/api/skills`                      | Full skill catalog                 |
+| GET    | `/api/diagnostic/questions?role=X` | Quiz questions for role            |
+| POST   | `/api/analyze/text`                | Analyze raw text resume + JD       |
+| POST   | `/api/analyze/upload`              | Analyze uploaded PDF/text files    |
+| POST   | `/api/analyze/diagnostic`          | Generate pathway from quiz answers |
+| GET    | `/api/health`                      | Graph stats + health check         |
 
 ### Example Request
 
@@ -451,15 +469,19 @@ curl -X POST http://localhost:8000/api/analyze/text \
 ## 9. Extending the Engine
 
 ### Add New Skills
+
 Edit `SKILL_CATALOG` in `skill_graph.py` — each entry is a dict with `id`, `name`, `domain`, `subdomain`, `difficulty`, `hours`, `tags`.
 
 ### Add New Prerequisite Edges
+
 Append to `PREREQUISITES` list: `(from_skill_id, to_skill_id, dependency_weight)`.
 
 ### Add New Roles
+
 Add to `ROLE_COMPETENCY_MAP`: `{skill_id: required_proficiency_0_to_1}`.
 
 ### Tune Priority Weights
+
 Modify `AdaptivePriorityScorer.WEIGHTS` dict in `adaptive_engine.py`.
 
 ---
